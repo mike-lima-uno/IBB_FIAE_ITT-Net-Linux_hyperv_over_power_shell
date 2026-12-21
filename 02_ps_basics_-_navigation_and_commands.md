@@ -22,7 +22,7 @@
 
 This article introduces basic navigation and commonly used PowerShell commands.
 
-**Hint:** Some commands may fail if your account does not have the required permissions on your Viona-managed machine.  
+**Hint:** Some commands may fail if your account does not have the required permissions on your IBB/Viona-managed machine.  
 If your course setup and permissions allow it, you can practice in a Windows 11 VM on Hyper-V.
 
 ##  1. <a name='BasicNavigationandFileCommands'></a>Basic Navigation and File Commands
@@ -31,7 +31,7 @@ PowerShell cmdlets commonly use a verb-noun format. For example, `Get-Location` 
 
 ###  1.1. <a name='pwdandGet-Location'></a>`pwd` and `Get-Location`
 
-Show the current location (current directory), in other words, “Where am I?”
+Show the current location (current directory); in other words: “Where am I?”
 
 ```powershell
 pwd
@@ -84,8 +84,8 @@ Use `-Filter` to list only files that match a pattern, such as `.vhdx` files:
 Get-ChildItem -Filter *.vhdx
 ```
 
-Search recursively. Searching from `C:\` can take a long time and may report access errors; 
-use a narrower starting path when possible.
+Search recursively. Searching from `C:\` can take a long time and may report access errors;
+use a narrower starting path when possible. Add `-ErrorAction SilentlyContinue` to hide the access errors.
 
 ```powershell
 Get-ChildItem -Path C:\ -Filter *.vhdx -File -Recurse
@@ -110,7 +110,7 @@ Get-ChildItem -Force
 # Create a directory:
 mkdir C:\Scripts
 
-# is equals to:
+# is equivalent to:
 New-Item -ItemType Directory -Path C:\Scripts
 ```
 
@@ -231,3 +231,7 @@ $FileName = "client01.vhdx"
 
 $Path = Join-Path $Folder $FileName
 ```
+
+---
+
+Previous: [Conditional Statements and Loops](01_ps_basics_-_conditional_statements_and_loops.md) | Next: [Best Practices](03_ps_basics_-_best_practices.md)

@@ -1,4 +1,4 @@
-# Hyper-V over Power Shell - Useful Commands
+# Hyper-V over PowerShell - Useful Commands
 
 <!-- vscode-markdown-toc -->
 * 1. [The Pipeline](#ThePipeline)
@@ -39,7 +39,7 @@ The special variable `$_` represents the current object in the pipeline.
 ###  1.1. <a name='MoreaboutFilteringwithWhere-Object'></a>More about Filtering with `Where-Object`
 
 ```powershell
-Get-ChildItem -Filter *.vhdx |
+Get-ChildItem -Path "C:\Hyper-V" -Filter *.vhdx -Recurse |
     Where-Object { $_.Length -gt 1GB }
 ```
 
@@ -61,10 +61,16 @@ Get-VM |
     Select-Object Name, State, MemoryAssigned, ProcessorCount
 ```
 
+**Hint:** `MemoryAssigned` is shown in bytes. `4294967296` bytes are 4 GB.
+
 You can rename or calculate properties:
 
 ```powershell
-Get-ChildItem -Filter *.vhdx |
+Get-VM |
+    Select-Object Name,
+        @{Name="MemoryGB"; Expression={$_.MemoryAssigned / 1GB}}
+
+Get-ChildItem -Path "C:\Hyper-V" -Filter *.vhdx -Recurse |
     Select-Object FullName,
         @{Name="SizeGB"; Expression={[math]::Round($_.Length / 1GB, 2)}}
 ```
@@ -91,9 +97,19 @@ Count all VMs:
 (Get-VM).Count
 ```
 
-Measure disk files:
+Count only running VMs:
 
 ```powershell
-Get-ChildItem -Filter *.vhdx |
+(Get-VM | Where-Object { $_.State -eq "Running" }).Count
+```
+
+Measure disk files (the `Sum` is in bytes):
+
+```powershell
+Get-ChildItem -Path "C:\Hyper-V" -Filter *.vhdx -Recurse |
     Measure-Object -Property Length -Sum
 ```
+
+---
+
+Previous: [Basic Commands](10_hyperv_basic_commands.md) | Next: [Outputs and Logs](12_hyperv_outputs_and_logs.md)

@@ -114,9 +114,6 @@ foreach ($VMName in $VMs) {
 A script is a text file. PowerShell scripts use the `.ps1` extension (pronounced “P-S-one”).
 A simple `create_vm.ps1` script might look like this:
 
-Run the script from its directory using a relative path that begins with `.\`.
-Here, `.\` means “from the current directory”; it is not the same as dot-sourcing a script. You can also use the script's absolute path.
-
 ```powershell
 # your script create_vm.ps1
 $VMName = "client01"
@@ -129,9 +126,12 @@ Save the file as `create_vm.ps1`, then run it from PowerShell:
 .\create_vm.ps1
 ```
 
+Run the script from its directory using a relative path that begins with `.\`.
+Here, `.\` means “from the current directory”; it is not the same as dot-sourcing a script. You can also use the script's absolute path.
+
 ###  3.1. <a name='Parameters'></a>Parameters
 
-Scripts become more reusable when they accept parameters.
+Scripts become more reusable when they accept parameters. The `param()` block must be the first statement in the script (only comments may come before it).
 
 ```powershell
 param(
@@ -146,13 +146,13 @@ Write-Host "Memory: $MemoryMB MB"
 Run the script like this:
 
 ```powershell
-.\create-vm.ps1 -VMName "client01" -MemoryMB 4096
+.\create_vm.ps1 -VMName "client01" -MemoryMB 4096
 ```
 
 The default value is used if memory is not specified:
 
 ```powershell
-.\create-vm.ps1 -VMName "client01"
+.\create_vm.ps1 -VMName "client01"
 ```
 
 ##  4. <a name='Comments'></a>Comments
@@ -193,3 +193,7 @@ An alternative for practicing is to use a Windows 11 virtual machine, if your co
 ###  5.2. <a name='RunningCommandsintheConsole'></a>Running Commands in the Console
 
 For short examples, you can enter or paste the commands directly into the PowerShell console instead of saving them in a `.ps1` file. Review commands before running them. This is not a way to run a script file or change the execution policy; it is only suitable for commands that are safe and practical to execute interactively.
+
+---
+
+Next: [Conditional Statements and Loops](01_ps_basics_-_conditional_statements_and_loops.md)
